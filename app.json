@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "ha-app-route-poc",
-    "slug": "ha-app-route-poc",
+    "name": "expo-router-poc",
+    "slug": "expo-router-poc",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
