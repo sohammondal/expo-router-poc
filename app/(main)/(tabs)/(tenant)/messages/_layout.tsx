@@ -1,3 +1,1 @@
-import { MessagesLayout } from '@/screens/Messages/MessagesLayout';
-
-export default MessagesLayout;
+export { MessagesLayout as default } from '@/screens/Messages/MessagesLayout';

@@ -1,15 +1,27 @@
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Slot, useRouter, useSegments } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
 
 function FavouritesToggle() {
   const router = useRouter();
   const segments = useSegments();
-  
-  // Determine active tab from route segments
-  const lastSegment = segments[segments.length - 1];
-  const isSearches = lastSegment === 'searches';
-  const isListings = lastSegment === 'listings' || !isSearches;
 
+  const lastSelectedTabRef = useRef<'listings' | 'searches'>('listings');
+  const [activeTab, setActiveTab] = useState<'listings' | 'searches'>('listings');
+
+  useEffect(() => {
+    const lastSegment = segments[segments.length - 1];
+    if (lastSegment === 'searches') {
+      setActiveTab('searches');
+      lastSelectedTabRef.current = 'searches';
+    } else if (lastSegment === 'listings') {
+      setActiveTab('listings');
+      lastSelectedTabRef.current = 'listings';
+    } else {
+      setActiveTab(lastSelectedTabRef.current);
+    }
+  }, [segments]);
+  
   const handleToggleListings = () => {
     router.push('./listings');
   };
@@ -21,23 +33,23 @@ function FavouritesToggle() {
   return (
     <View style={styles.toggleContainer}>
       <TouchableOpacity
-        style={[styles.toggleButton, isListings && styles.toggleButtonActive]}
+        style={[styles.toggleButton, activeTab === 'listings' && styles.toggleButtonActive]}
         onPress={handleToggleListings}>
         <Text
           style={[
             styles.toggleText,
-            isListings && styles.toggleTextActive,
+            activeTab === 'listings' && styles.toggleTextActive,
           ]}>
           Listings
         </Text>
       </TouchableOpacity>
       <TouchableOpacity
-        style={[styles.toggleButton, isSearches && styles.toggleButtonActive]}
+        style={[styles.toggleButton, activeTab === 'searches' && styles.toggleButtonActive]}
         onPress={handleToggleSearches}>
         <Text
           style={[
             styles.toggleText,
-            isSearches && styles.toggleTextActive,
+            activeTab === 'searches' && styles.toggleTextActive,
           ]}>
           Searches
         </Text>
